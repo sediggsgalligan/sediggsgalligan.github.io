@@ -1,8 +1,40 @@
+const contactPhoneLayout = window.matchMedia('(max-width: 600px)');
+
+function resizeContactCanvas(canvas) {
+    const width = contactPhoneLayout.matches ? 400 : 600;
+    const height = contactPhoneLayout.matches ? 600 : 400;
+    if (canvas.width === width && canvas.height === height) return;
+
+    const previous = document.createElement('canvas');
+    previous.width = canvas.width;
+    previous.height = canvas.height;
+    previous.getContext('2d').drawImage(canvas, 0, 0);
+
+    const scale = Math.min(width / previous.width, height / previous.height);
+    const drawingWidth = previous.width * scale;
+    const drawingHeight = previous.height * scale;
+    canvas.width = width;
+    canvas.height = height;
+    canvas.getContext('2d').drawImage(
+        previous,
+        (width - drawingWidth) / 2,
+        (height - drawingHeight) / 2,
+        drawingWidth,
+        drawingHeight
+    );
+}
+
+contactPhoneLayout.addEventListener('change', () => {
+    const canvas = document.getElementById('drawingCanvas');
+    if (canvas) resizeContactCanvas(canvas);
+});
+
 function initContactDrawing() {
         const canvas = document.getElementById('drawingCanvas');
         // Only run if the canvas exists on the current page
         if (!canvas || canvas.dataset.initialized) return;
         canvas.dataset.initialized = "true";
+        resizeContactCanvas(canvas);
 
         const ctx = canvas.getContext('2d');
         const statusMsg = document.getElementById('status-msg');
@@ -18,7 +50,10 @@ function initContactDrawing() {
             const rect = canvas.getBoundingClientRect();
             const clientX = e.touches ? e.touches[0].clientX : e.clientX;
             const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            return { x: clientX - rect.left, y: clientY - rect.top };
+            return {
+                x: (clientX - rect.left) * canvas.width / rect.width,
+                y: (clientY - rect.top) * canvas.height / rect.height
+            };
         };
 
         const draw = (e) => {
@@ -106,7 +141,6 @@ function initContactDrawing() {
     }
 
     // Swup Listener
-    document.addEventListener('swup:content:replace', initContactDrawing);
-    document.addEventListener('swup:page:view', initContactDrawing);
+    swup.hooks.on('page:view', initContactDrawing);
     // Fallback for direct load
     window.addEventListener('load', initContactDrawing);

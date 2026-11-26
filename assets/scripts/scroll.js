@@ -6,12 +6,13 @@ function initScrollIndicator() {
   }
 
   const container = document.getElementById('scroll-indicator');
+  if (!container) return;
   // Re-fetch headers to ensure we have the fresh DOM elements from Swup
 //   const headers = document.querySelectorAll('.project-title, .post-body h1, .post-body h2, .post-body h3');
     const selector = container.dataset.scrollSelector || '.project-title, .post-body h1, .post-body h2, .post-body h3';
     const headers = document.querySelectorAll(selector);
   
-  if (!container || headers.length === 0) return;
+  if (headers.length === 0) return;
 
   container.innerHTML = ''; 
   const dots = [];

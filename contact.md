@@ -14,12 +14,11 @@ skip_title: false
         #canvas-container { border: 5px solid #555; background: white; cursor: crosshair; touch-action: none; }
         #canvas-container {
             max-width: 600px;
-            width: 100vw;
+            width: 100%;
             margin: 2rem auto;
             position: relative;
-            max-height: 90vh;
         }
-        canvas { display: block; }
+        #drawingCanvas { display: block; width: 100%; height: auto; }
         .toolbar { margin: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
         .crayon { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
         .crayon.active { border: 2px solid #000; transform: scale(1.1); }
@@ -28,6 +27,12 @@ skip_title: false
         .popup-content { text-align: center; width: 80%; }
         .popup-content input { padding: 10px; width: 100%; margin: 10px 0; border-radius: 4px; border: none; color: #333; }
         #status-msg { margin-top: 10px; font-weight: bold; min-height: 1.2em; }
+        .popup-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        @media (max-width: 600px) {
+            #popup-overlay { position: fixed; inset: 0; width: auto; height: auto; padding: 1rem; z-index: 1002; overflow-y: auto; }
+            .popup-content { width: 100%; max-width: 400px; }
+            .popup-content input { font-size: 16px; }
+        }
     </style>
 
     <div class="drawing-section" id="drawing-app-container" 
@@ -57,7 +62,7 @@ skip_title: false
                 <div class="popup-content">
                     <h3>Share your art!</h3>
                     <input type="email" id="sender-email" placeholder="From: name@example.com">
-                    <div style="display: flex; gap: 10px; justify-content: center;">
+                    <div class="popup-actions">
                         <button id="download-btn" style="background: #6c757d;">Download</button>
                         <button id="send-email-btn">Send to Sophia</button>
                     </div>
