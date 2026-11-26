@@ -20,14 +20,16 @@ function initScrollIndicator() {
   let isManualScrolling = false;
 
   headers.forEach((header, index) => {
-    let baseId = header.innerText.toLowerCase().trim().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-');
-    if (!baseId) baseId = 'section';
-    if (idCounts[baseId] === undefined) {
-        idCounts[baseId] = 0;
-        header.id = baseId;
-    } else {
-        idCounts[baseId]++;
-        header.id = `${baseId}-${idCounts[baseId]}`;
+    if (!header.id) {
+      let baseId = header.innerText.toLowerCase().trim().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-');
+      if (!baseId) baseId = 'section';
+      if (idCounts[baseId] === undefined) {
+          idCounts[baseId] = 0;
+          header.id = baseId;
+      } else {
+          idCounts[baseId]++;
+          header.id = `${baseId}-${idCounts[baseId]}`;
+      }
     }
 
     const dot = document.createElement('div');

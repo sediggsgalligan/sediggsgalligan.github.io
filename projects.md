@@ -144,7 +144,7 @@ scroll_selector: .project-card
 
   {% for project in sorted_projects %}
     {% unless project.hidden %}
-      <a class="project-card" href="{{ project.url | relative_url }}">
+      <a id="{{ project.url | split: '/' | last }}" class="project-card" href="{{ project.url | relative_url }}">
         <div class="project-card-img-container">
           <img
             class="project-card-img img-default {{ project.css_class }}"

@@ -1,6 +1,6 @@
 /* --- 1. The Core Toggle (Swaps the SVG layers) --- */
 /* Hide active layers by default */
-#about_active, #projects_active, #research_active, #contact_active, #hamburger_active {
+#about_active, #projects_active, #research_active, #contact_active, #hamburger_active, #back_button_active {
   display: none;
 }
 
@@ -20,7 +20,7 @@
   display: none;
 }
 
-.menu-toggle .line {
+#hamburger_button.menu-toggle .line {
   transition: transform 0.3s ease, opacity 0.3s ease;
   /* Ensures rotation happens around the center of the path itself */
   transform-box: fill-box;
@@ -29,16 +29,16 @@
   opacity: 1;
 }
 
-.menu-toggle.active .top {
+#hamburger_button.menu-toggle.active .top {
   /* Move down 9px and slightly left (-1px) to center the 'X' legs */
   transform: translateY(9px) translateX(-1px) rotate(45deg);
 }
 
-.menu-toggle.active .middle {
+#hamburger_button.menu-toggle.active .middle {
   opacity: 0;
 }
 
-.menu-toggle.active .bottom {
+#hamburger_button.menu-toggle.active .bottom {
   /* Move up 9px and slightly left (-1px) to align with the top bar */
   transform: translateY(-9px) translateX(-1px) rotate(-45deg);
 }
@@ -52,7 +52,7 @@
 }
 
 /* This triggers on ANY nav-item hover, active or not */
-.nav-item:hover .fg, .menu-toggle:active.fg {
+.nav-item:hover .fg, #hamburger_button.menu-toggle:active.fg {
   transform: translate(-5px, 5px);
 }
 
@@ -60,7 +60,8 @@
 .nav-item.pressing #projects_active,
 .nav-item.pressing #research_active,
 .nav-item.pressing #contact_active,
-.nav-item.pressing #hamburger_active {
+.nav-item.pressing #hamburger_active,
+.nav-item.pressing #back_button_active {
   display: block;
 }
 
@@ -94,4 +95,8 @@
 .menu-toggle:active .fg {
   transform: translate(-4px, 4px);
   transition: transform 0.1s ease; /* Snappy press, slower release */
+}
+
+#back_button.back-button-hidden {
+  display: none;
 }

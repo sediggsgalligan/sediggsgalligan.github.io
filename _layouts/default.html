@@ -21,6 +21,10 @@
         {% include cardboard_buttons/hamburger.svg %}
       </a>
 
+        <a href="/projects/#{{ page.url | split: '/' | last }}" class="menu-toggle back-button-hidden" id="back_button" aria-label="Go Back">
+          {% include cardboard_buttons/back.svg %}
+        </a>
+
       <nav class="nav" id="main-nav">
         <a href="/" class="nav-item nav-about{% if page.url == '/' or page.url == '/index.html' %} active{% endif %}"
           id="about_button" data-swup-preload>

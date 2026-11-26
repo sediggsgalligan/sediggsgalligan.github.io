@@ -713,6 +713,14 @@ h2.project-title {
     right: 1em;
   }
 
+  #back_button.menu-toggle {
+    display: flex;
+    position: fixed;
+    top: 0.5rem;
+    left: 1em;
+    z-index: 1001; /* Above the nav overlay */
+  }
+
   .nav {
     display: none; /* Hide standard nav */
     position: fixed;

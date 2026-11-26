@@ -85,6 +85,8 @@ const swup = new Swup({
     updateActiveNav();
     initHamburger(); // Initialize the toggle listener
 
+    handleBackButton();
+
     let section = 'about';
     const dest = window.location.pathname;
     if (dest === '/' || dest === '/index.html') section = 'about';
@@ -178,3 +180,32 @@ const promises = urls.map(url => {
 });
 return Promise.all(promises);
 }
+
+
+
+
+function handleBackButton() {
+  const backButton = document.getElementById('back_button');
+
+  if (!backButton) return;
+
+  // 1. Determine if we are on a project page
+  // We check the URL path for '/projects/' but exclude the main gallery page
+  const path = window.location.pathname;
+  const isProjectPage = path.includes('/projects/') && path !== '/projects' && path !== '/projects/';
+
+  if (isProjectPage) {
+    backButton.classList.remove('back-button-hidden');
+
+    // 2. Update the link to point to the correct hashtag
+    // This grabs the last part of the URL (the slug)
+    const slug = path.split('/').filter(Boolean).pop();
+    backButton.setAttribute('href', `/projects/#${slug}`);
+  } else {
+    // Hide back button, show hamburger
+    backButton.classList.add('back-button-hidden');
+  }
+}
+
+// Run after every Swup navigation
+swup.hooks.on('page:view', handleBackButton);
