@@ -240,43 +240,6 @@ img {
   margin-top: 1rem;
 }
 
-.project-card {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 1.8rem;
-  align-items: center;
-  /* background: #fff; */
-  /* border-radius: 24px; */
-  /* padding: 1.5rem; */
-  /* box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); */
-  /* transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); */
-  /* border: 1px solid rgba(0, 0, 0, 0.03); */
-}
-
-/* .project-card:hover {
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
-} */
-
-.project-card-img {
-  width: 100%;
-  object-fit: contain;
-  /* border-radius: 10px; */
-  /* background: #e8e0d4; */
-}
-
-/* .project-card-body h2 {
-  font-family: var(--font-heading);
-  font-size: 1.3rem;
-  margin-bottom: 0.4rem;
-} */
-
-.project-card-body p {
-  font-size: 1rem;
-  color: #444;
-  line-height: 1.6;
-}
-
 /* =============================================
    Experience / Contact Generic Pages
    ============================================= */
@@ -307,10 +270,6 @@ img {
   .about-photo {
     max-width: 220px;
     margin: 0 auto;
-  }
-
-  .project-card {
-    grid-template-columns: 1fr;
   }
 
   .site-title {
@@ -384,43 +343,6 @@ img {
   pointer-events: visiblePainted;
 }
 
-
-/* Project Image CSS */
-
-/* Container for the image stack */
-.project-card-img-container {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  line-height: 0; /* Removes tiny bottom gaps */
-}
-
-/* Ensure both images take up the same space */
-.project-card-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  transition: opacity 0.3s ease-in-out;
-}
-
-/* Position the active image directly over the default one */
-.img-active {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0; /* Hidden by default */
-  z-index: 1;
-}
-
-/* Hover logic: trigger when the user hovers over the WHOLE card */
-.project-card:hover .img-active {
-  opacity: 1;
-}
-
-/* Optional: slightly fade the original to make the transition cleaner */
-.project-card:hover .img-default {
-  opacity: 0;
-}
 
 /* =============================================
    Initial Page Load Bar
@@ -501,161 +423,181 @@ body[data-section="contact"]  { --c-section: var(--c-contact);    --c-section-fa
 
 
 
-  /* The Parent Grid */
+/* =============================================
+   Projects grid: cut-out photos on cardboard cards
+   ============================================= */
+.projects-heading {
+  display: none;
+}
+
 .projects-grid {
+  --gap-x: 48px;
+  --gap-y: 48px;
   display: grid;
-  grid-template-columns: 1fr 1fr; /* Exactly 2 items per row */
-  gap: 40px; /* Space between the cards */
-  padding: 20px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-y) var(--gap-x);
+  width: min(92%, 920px);
   margin: 0 auto;
-  width: 80%;
+  padding-bottom: 64px;
 }
 
-/* on mobile make grid wider */
-@media (max-width: 768px) {
-  .projects-grid {
-    width: 95%;
-  }
+.card-edge-filter {
+  position: absolute;
 }
 
-/* 1. Base Grid - Wide screens (3 columns) */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 3 items per row */
-  gap: 40px;
-  padding: 20px 0;
-  margin: 0 auto;
-  width: 90%; /* Increased from 80% to give 3 columns more room */
-  margin-top: -5rem;
-}
-
-/* 2. Tablet View (2 columns) */
-@media (max-width: 1100px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
-    width: 85%;
-  }
-  
-  h2.project-title {
-    font-size: 1.75rem; /* Slightly smaller text for 2-column layout */
-  }
-}
-
-/* 3. Mobile View (1 column) */
-@media (max-width: 768px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    width: 95%;
-  }
-
-  /* Ensure text is very legible on small screens */
-  h2.project-title {
-    font-size: 1.5rem;
-    margin-top: 10px;
-  }
-
-  .project-card {
-    max-height: none; /* Let the card grow vertically on mobile */
-  }
-
-  .project-card-img-container {
-    aspect-ratio: 0.8; /* Slightly taller aspect ratio for phone screens */
-  }
-}
-
-/* Maintain your existing Image and Hover Logic */
 .project-card {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  cursor: pointer;
-  max-height: 70vh;
+  min-width: 0;
+  container-type: inline-size;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
 }
 
-.project-card-img-container {
+/* An odd count leaves one over: centre it at the same size as the rest */
+.project-card:last-of-type:nth-of-type(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - var(--gap-x)) / 2);
+}
+
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 10px;
+  background:
+    linear-gradient(rgba(211, 191, 172, 0.3), rgba(211, 191, 172, 0.3)),
+    url(/assets/images/shapes/cardboard_grain.png) 0 0 / 100px 100px,
+    #d3bfac;
+  background-blend-mode: normal, multiply;
+}
+
+.project-card-tile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 1;
+}
+
+/* Gives every piece a similar visual area, whatever its proportions */
+.project-card-media {
+  --ar: 1;
+  --root: 1;
   position: relative;
-  width: 100%;
-  aspect-ratio: 0.6; /* Keeps the tall, cinematic feel */
-  overflow: hidden;
-  max-height: 60vh;
+  aspect-ratio: var(--ar);
+  width: min(86cqw, 86cqw * var(--ar), 79cqw * var(--root));
 }
 
-.project-card-img {
+.project-card-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   transition: opacity 0.3s ease-in-out;
-  display: block;
 }
 
-h2.project-title {
-  margin-top: 15px;
-  font-size: 2rem;
-  text-align: left;
-  font-family: 'Montserrat', sans-serif;
-  line-height: 1.2;
-}
-
-/* Hover Swap Logic stays the same */
-.img-active {
-  position: absolute;
-  top: 0;
-  left: 0;
+.project-card-media .img-active,
+.project-card:hover .img-default,
+.project-card.is-visible .img-default {
   opacity: 0;
 }
 
-.project-card-img-container:hover .img-active, .project-card.is-visible .img-active {
+.project-card:hover .img-active,
+.project-card.is-visible .img-active {
   opacity: 1;
 }
 
-.project-card:hover .img-default, .project-card.is-visible .img-default {
-  opacity: 0;
+/* Paper label */
+.project-title {
+  align-self: center;
+  max-width: 92%;
+  margin: 0 auto 24px;
+  padding: 10px 26px;
+  font: 700 1.5rem/1.2 var(--font-heading);
+  text-wrap: balance;
+  color: #1a1a1a;
+  background:
+    linear-gradient(rgba(250, 246, 235, 0.8), rgba(250, 246, 235, 0.8)),
+    url(/assets/images/shapes/cardboard_grain.png) 0 0 / 100px 100px,
+    #faf6eb;
+  background-blend-mode: normal, multiply;
+  box-shadow: 0 2px 4px rgba(60, 35, 10, 0.35);
+  transform: rotate(-1.4deg);
 }
 
-@media (hover: none) {
-  .project-card-img {
-    transition: opacity 0.8s ease-in-out;
-  }
+.project-card:nth-of-type(3n + 2) .project-title {
+  transform: rotate(1.2deg);
 }
 
-/* .project-card-img.pillowfort {
-  transform: scale(0.9) translateY(15%) translateX(6%);
+.project-card:nth-of-type(3n) .project-title {
+  transform: rotate(-0.5deg);
 }
-.project-card-img.img-active.wovenpoem {
-  transform: scale(0.98) translateY(1%) translateX(1%);
-} */
 
-/* Snapping */
-@media (max-width: 768px) {
+/* Hand-drawn underline, on each line of the title */
+.project-title-mark {
+  padding-bottom: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M3 6 C 22 4, 45 6.8, 66 5 S 90 3.8, 97 4.8' fill='none' stroke='%231a1a1a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 0 10px no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.project-card:hover .project-title-mark,
+.project-card.is-visible .project-title-mark {
+  background-size: 100% 10px;
+}
+
+@media (max-width: 1100px) {
   .projects-grid {
-    /* 1. Enable snapping on the parent container */
-    scroll-snap-type: y mandatory;
-    
-    /* 2. Ensure the container is scrollable */
-    overflow-y: scroll;
-    height: 100vh; /* Adjust height based on your layout */
-    
-    /* Optional: hide scrollbar for a cleaner look */
-    scrollbar-width: none; 
+    --gap-x: 32px;
+    --gap-y: 40px;
   }
 
-  .projects-grid::-webkit-scrollbar {
-    display: none;
+  .project-title {
+    font-size: 1.3rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 899px) {
+  .project-title {
+    max-width: 92%;
+    padding-left: 12px;
+    padding-right: 12px;
+    font-size: min(1.1rem, 5.3cqw);
+  }
+}
+
+/* Phones and other narrow screens: one column */
+@media (max-width: 768px) {
+  .projects-heading {
+    display: block;
+    width: calc(100% - 24px);
+    max-width: 460px;
+    margin: 0 auto 20px;
+    text-align: left;
+    font: 700 1.2rem/1.4 var(--font-heading);
   }
 
-  .project-card {
-    /* 3. Define where the card snaps to the viewport */
-    scroll-snap-align: center;
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    scroll-snap-align: start;
+  .projects-grid {
+    --gap-y: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100% - 24px);
+    max-width: 460px;
   }
-  
-  .site-wrapper:has(.projects-grid) {
-    max-height: 100vh;
-    overflow: clip;
+
+  .project-card:last-of-type:nth-of-type(odd) {
+    width: 100%;
+  }
+
+  .project-title {
+    max-width: 92%;
+    padding: 10px 20px;
+    font-size: min(1.25rem, 5.4cqw);
   }
 }
 

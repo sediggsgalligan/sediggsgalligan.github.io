@@ -145,15 +145,15 @@ setTimeout(() => {
 
 const primaryAssets = [
     '/assets/images/sophia_pic.webp',
-    '/assets/images/project_thumbnails/luminaria.webp',
-    '/assets/images/project_thumbnails/wovenpoem.webp',
-    '/assets/images/project_thumbnails/pillowfort.webp',
+    '/assets/images/project_cards/luminaria.webp',
+    '/assets/images/project_cards/wovenpoem.webp',
+    '/assets/images/project_cards/pillowfort.webp',
 ];
 
 const secondaryAssets = [
-    '/assets/images/project_thumbnails/luminaria_hover.webp',
-    '/assets/images/project_thumbnails/wovenpoem_hover.webp',
-    '/assets/images/project_thumbnails/pillowfort_hover.webp',
+    '/assets/images/project_cards/luminaria_hover.webp',
+    '/assets/images/project_cards/wovenpoem_hover.webp',
+    '/assets/images/project_cards/pillowfort_hover.webp',
 ];
 
 if ('requestIdleCallback' in window) {
