@@ -200,7 +200,7 @@ function handleBackButton() {
     // 2. Update the link to point to the correct hashtag
     // This grabs the last part of the URL (the slug)
     const slug = path.split('/').filter(Boolean).pop();
-    backButton.setAttribute('href', `/projects/#${slug}`);
+    backButton.setAttribute('href', `/projects#${slug}`);
   } else {
     // Hide back button, show hamburger
     backButton.classList.add('back-button-hidden');
