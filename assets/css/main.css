@@ -491,6 +491,8 @@ body[data-section="contact"]  { --c-section: var(--c-contact);    --c-section-fa
   position: relative;
   aspect-ratio: var(--ar);
   width: min(86cqw, 86cqw * var(--ar), 79cqw * var(--root));
+  /* Without its own layer, Safari paints a black square at the top of the page for the SVG filter */
+  transform: translateZ(0);
 }
 
 .project-card-media img {
