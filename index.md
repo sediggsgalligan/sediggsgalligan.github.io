@@ -15,7 +15,7 @@ skip_title: true
     <p>I'm an artist and researcher living in San Francisco, CA.</p>
     <p>I graduated from MIT in 2022 with a BS in computer science & cognitive science, and currently lead a variety of projects at SAP Labs, including HCI and organizational behavior research.
 </p>
-    <p>My work explores how humans play, create, collaborate, and form community. I build tangible interfaces and interactive installations that allow for play and co-creation in public and community spaces (ranging from galleries & museums to Dolores Park). I love finding new ways of combining interaction design and experimental design to create playful participatory machines that gather rich naturalistic data in order to better understand the mechanisms of social wellbeing, creativity, and human flourishing.
+    <p>My work explores how humans play, create, collaborate, and form community. I build tangible interfaces and interactive installations that allow for play and co-creation in public and community spaces (ranging from galleries & museums to Dolores Park). I love finding new ways of combining interaction design and experimental design and exploring the mechanisms of how humans learn about the world around us through play.
 </p>
   </div>
 </div>
